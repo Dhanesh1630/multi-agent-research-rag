@@ -17,10 +17,10 @@ def clean_text(text):
     # Remove extra spaces and tabs
     text = re.sub(r"[ \t]+", " ", text)
 
+    # Remove spaces before and after line breaks
+    text = re.sub(r" *\n *", "\n", text)
+
     # Remove unnecessary blank lines
-    text = re.sub(r"\n\s*\n+", "\n\n", text)
+    text = re.sub(r"\n{3,}", "\n\n", text)
 
-    # Remove spaces at the beginning and end
-    text = text.strip()
-
-    return text
+    return text.strip()
