@@ -67,3 +67,30 @@ def test_document_filter(monkeypatch):
     )
 
     assert len(results) == 1
+
+
+def test_delete_document(monkeypatch):
+
+    from backend.retrieval import vector_store
+
+    class FakeDeleteCollection:
+
+        def __init__(self):
+            self.deleted_filter = None
+
+        def delete(self, where):
+            self.deleted_filter = where
+
+    fake_collection = FakeDeleteCollection()
+
+    monkeypatch.setattr(
+        vector_store,
+        "collection",
+        fake_collection
+    )
+
+    vector_store.delete_document("paper_01")
+
+    assert fake_collection.deleted_filter == {
+        "document_id": "paper_01"
+    }

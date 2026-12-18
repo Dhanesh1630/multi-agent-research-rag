@@ -5,8 +5,11 @@ from backend.retrieval.vector_store import get_collection
 
 def semantic_search(query, top_k=5, document_ids=None):
     """
-    Search research papers using semantic similarity.
+    Search research papers using cosine similarity.
     """
+
+    if top_k <= 0:
+        raise ValueError("top_k must be greater than 0")
 
     collection = get_collection()
 
@@ -38,6 +41,7 @@ def semantic_search(query, top_k=5, document_ids=None):
 
             distance = results["distances"][0][i]
 
+            # Convert cosine distance into cosine similarity
             similarity_score = 1 - distance
 
             search_results.append({

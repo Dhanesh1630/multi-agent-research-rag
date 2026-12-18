@@ -6,9 +6,10 @@ from backend.retrieval.embeddings import generate_embeddings
 # Create a persistent ChromaDB client
 client = chromadb.PersistentClient(path="chroma_db")
 
-# Create or load the collection
+# Create a new collection using cosine distance
 collection = client.get_or_create_collection(
-    name="research_papers"
+    name="research_papers_cosine",
+    metadata={"hnsw:space": "cosine"}
 )
 
 
@@ -24,7 +25,7 @@ def store_chunks(chunks):
 
     embeddings = generate_embeddings(texts)
 
-    collection.add(
+    collection.upsert(
         ids=[chunk["chunk_id"] for chunk in chunks],
         embeddings=embeddings.tolist(),
         documents=texts,
@@ -47,3 +48,15 @@ def get_collection():
     """
 
     return collection
+
+
+def delete_document(document_id):
+    """
+    Delete all chunks belonging to a particular document.
+    """
+
+    collection.delete(
+        where={"document_id": document_id}
+    )
+
+    print(f"Document '{document_id}' deleted successfully!")

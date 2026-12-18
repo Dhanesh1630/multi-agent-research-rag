@@ -1,7 +1,28 @@
 
+import pymupdf
+
+from backend.ingestion.pdf_parser import extract_pdf_pages
 from backend.ingestion.text_cleaner import clean_text
 from backend.ingestion.chunker import chunk_text, create_chunks
 from backend.ingestion.metadata_extractor import extract_metadata
+
+
+def test_pdf_extraction(tmp_path):
+    # Create a temporary PDF
+    pdf_path = tmp_path / "sample.pdf"
+
+    document = pymupdf.open()
+    page = document.new_page()
+    page.insert_text((50, 50), "Artificial Intelligence helps doctors.")
+    document.save(str(pdf_path))
+    document.close()
+
+    # Extract PDF pages
+    pages = extract_pdf_pages(str(pdf_path))
+
+    assert len(pages) == 1
+    assert pages[0]["page_number"] == 1
+    assert "Artificial Intelligence" in pages[0]["text"]
 
 
 def test_clean_text():
