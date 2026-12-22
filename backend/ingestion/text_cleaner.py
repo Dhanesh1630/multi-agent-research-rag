@@ -7,6 +7,9 @@ def clean_text(text):
     Clean extracted PDF text.
     """
 
+    if not isinstance(text, str):
+        raise TypeError("Input must be a string.")
+
     # Remove null characters
     text = text.replace("\x00", "")
 

@@ -1,13 +1,11 @@
-
 import os
 from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL
+from sqlalchemy.orm import sessionmaker
 
-# Load environment variables from the project root .env file
 load_dotenv()
 
-# Database configuration
 DATABASE_URL = URL.create(
     drivername="postgresql+psycopg2",
     username=os.getenv("DB_USER"),
@@ -17,11 +15,26 @@ DATABASE_URL = URL.create(
     database=os.getenv("DB_NAME")
 )
 
-# Create database engine
 engine = create_engine(
     DATABASE_URL,
     pool_pre_ping=True
 )
+
+SessionLocal = sessionmaker(
+    autocommit=False,
+    autoflush=False,
+    bind=engine
+)
+
+
+# Database session dependency
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
 
 # Test database connection
 def test_connection():

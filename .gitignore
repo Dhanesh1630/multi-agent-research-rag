@@ -3,3 +3,10 @@
 __pycache__/
 *.pyc
 .vscode/
+
+# Local databases and uploaded files
+chroma_db/
+uploaded_papers/
+.pytest_cache/
+*.db
+
