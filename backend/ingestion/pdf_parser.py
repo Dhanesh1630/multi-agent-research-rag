@@ -5,13 +5,7 @@ import os
 
 def extract_pdf_pages(file_path):
     """
-    Extract text from every page of a PDF.
-
-    Args:
-        file_path: Path to the PDF file.
-
-    Returns:
-        A list of dictionaries containing page numbers and text.
+    Extract text, font sizes and positions from every PDF page.
     """
 
     if not os.path.exists(file_path):
@@ -25,10 +19,27 @@ def extract_pdf_pages(file_path):
         for page_number, page in enumerate(document, start=1):
 
             page_text = page.get_text("text")
+            page_dict = page.get_text("dict")
+
+            layout = []
+
+            for block in page_dict["blocks"]:
+                for line in block.get("lines", []):
+                    for span in line.get("spans", []):
+
+                        text = span["text"].strip()
+
+                        if text:
+                            layout.append({
+                                "text": text,
+                                "font_size": span["size"],
+                                "bbox": span["bbox"]
+                            })
 
             pages.append({
                 "page_number": page_number,
-                "text": page_text
+                "text": page_text,
+                "layout": layout
             })
 
     finally:
