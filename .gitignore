@@ -1,0 +1,12 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+<<<<<<< HEAD
+.env
+*.db
+chroma_db/
+.pytest_cache/
+=======
+.vscode/
+>>>>>>> 64e4ddc37ded77823e293066bbe05d9e8e824b2d
